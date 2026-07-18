@@ -1,7 +1,7 @@
-export const KAFKA_BROKER = process.env.KAFKA_BROKER ?? 'localhost:9092';
-export const KAFKA_CLIENT_ID = process.env.KAFKA_CLIENT_ID ?? 'eventflowapp';
+export const KAFKA_BROKER = process.env.KAFKA_BROKER ?? 'localhost:9093';
+export const KAFKA_CLIENT_ID = process.env.KAFKA_CLIENT_ID ?? 'eventflow';
 export const KAFKA_CONSUMER_GROUP =
-  process.env.KAFKA_CONSUMER_GROUP ?? 'evenflowapp-consumer';
+  process.env.KAFKA_CONSUMER_GROUP ?? 'eventflow-consumer';
 
 //TOPICS
 
