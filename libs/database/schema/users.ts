@@ -1,24 +1,18 @@
-import { pgEnum } from 'drizzle-orm/pg-core';
-import {
-  pgTable,
-  uuid,
-  varchar,
-  integer,
-  timestamp,
-} from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, timestamp, pgEnum } from 'drizzle-orm/pg-core';
 
-export const roleEnum = pgEnum('roles', ['USER', 'ORGANIZER', 'ADMIN']);
+//Enum for users table
+export const roleEnum = pgEnum('role', ['USER', 'ORGANIZER', 'ADMIN']);
 
-// User table
+// Users tables
 export const users = pgTable('users', {
   id: uuid('id').defaultRandom().primaryKey(),
-  name: varchar('name', { length: 255 }).notNull(),
-  email: varchar('email', { length: 255 }).notNull(),
+  email: varchar('email', { length: 255 }).unique().notNull(),
   password: varchar('password', { length: 255 }).notNull(),
+  name: varchar('name', { length: 255 }).notNull(),
   role: roleEnum('role').default('USER').notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
 export type User = typeof users.$inferSelect;
-export type InsertUser = typeof users.$inferInsert;
+export type NewUser = typeof users.$inferInsert;

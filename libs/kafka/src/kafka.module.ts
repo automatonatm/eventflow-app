@@ -1,5 +1,6 @@
 import { DynamicModule, Module } from '@nestjs/common';
 import { ClientsModule, Transport } from '@nestjs/microservices';
+import { ConfigService } from '@nestjs/config';
 import {
   KAFKA_BROKER,
   KAFKA_CLIENT_ID,
@@ -14,19 +15,32 @@ export class KafkaModule {
       module: KafkaModule,
       exports: [ClientsModule],
       imports: [
-        ClientsModule.register([
+        ClientsModule.registerAsync([
           {
             name: KAFKA_SERVICE,
-            transport: Transport.KAFKA,
-            options: {
-              client: {
-                clientId: KAFKA_CLIENT_ID,
-                brokers: [KAFKA_BROKER],
+            useFactory: (configService: ConfigService) => ({
+              transport: Transport.KAFKA,
+              options: {
+                client: {
+                  clientId: configService.get<string>(
+                    'KAFKA_CLIENT_ID',
+                    KAFKA_CLIENT_ID,
+                  ),
+                  brokers: [
+                    configService.get<string>('KAFKA_BROKER', KAFKA_BROKER),
+                  ],
+                },
+                consumer: {
+                  groupId:
+                    consumerGroup ??
+                    configService.get<string>(
+                      'KAFKA_CONSUMER_GROUP',
+                      KAFKA_CONSUMER_GROUP,
+                    ),
+                },
               },
-              consumer: {
-                groupId: consumerGroup ?? KAFKA_CONSUMER_GROUP,
-              },
-            },
+            }),
+            inject: [ConfigService],
           },
         ]),
       ],
