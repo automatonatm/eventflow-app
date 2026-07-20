@@ -1,4 +1,4 @@
-import { SERVICES_PORT } from '@app/common';
+import { AuthResponse, SERVICES_PORT, UserProfileResponse } from '@app/common';
 import { HttpException, Injectable } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { RegisterDto, LoginDto } from '@app/common';
@@ -13,7 +13,10 @@ export class AuthService {
   async register(body: RegisterDto) {
     try {
       const response = await firstValueFrom(
-        this.http.post(`${this.authServiceUrl}/auth/register`, body),
+        this.http.post<UserProfileResponse>(
+          `${this.authServiceUrl}/auth/register`,
+          body,
+        ),
       );
       return response.data;
     } catch (error) {
@@ -24,7 +27,7 @@ export class AuthService {
   async login(body: LoginDto) {
     try {
       const response = await firstValueFrom(
-        this.http.post(`${this.authServiceUrl}/auth/login`, body),
+        this.http.post<AuthResponse>(`${this.authServiceUrl}/auth/login`, body),
       );
       return response.data;
     } catch (error) {
@@ -35,11 +38,14 @@ export class AuthService {
   async getProfile(token: string) {
     try {
       const response = await firstValueFrom(
-        this.http.get(`${this.authServiceUrl}/auth/profile`, {
-          headers: {
-            Authorization: token,
+        this.http.get<UserProfileResponse>(
+          `${this.authServiceUrl}/auth/profile`,
+          {
+            headers: {
+              Authorization: token,
+            },
           },
-        }),
+        ),
       );
       return response.data;
     } catch (error) {
