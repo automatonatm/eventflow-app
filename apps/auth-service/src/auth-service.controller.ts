@@ -2,9 +2,11 @@ import {
   Body,
   Controller,
   Get,
+  HttpStatus,
   Post,
   Request,
   UseGuards,
+  HttpCode,
 } from '@nestjs/common';
 import { AuthServiceService } from './auth-service.service';
 import { LoginDto, RegisterDto } from '@app/common';
@@ -21,6 +23,7 @@ export class AuthServiceController {
   }
 
   @Post('login')
+  @HttpCode(HttpStatus.OK)
   login(@Body() body: LoginDto) {
     return this.authServiceService.login(body);
   }

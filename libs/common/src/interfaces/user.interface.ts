@@ -1,7 +1,7 @@
 export interface IUser {
   id: string;
   email: string;
-  name;
+  name: string;
   createdAt: Date;
   updatedAt: Date;
 }

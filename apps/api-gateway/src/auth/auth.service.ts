@@ -37,7 +37,7 @@ export class AuthService {
       const response = await firstValueFrom(
         this.http.get(`${this.authServiceUrl}/auth/profile`, {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: token,
           },
         }),
       );
@@ -51,6 +51,6 @@ export class AuthService {
     if (error.response) {
       throw new HttpException(error.response.data, error.response.status);
     }
-    throw new HttpException('Something went wrong', 503);
+    throw new HttpException('Service Unavailable', 503);
   }
 }

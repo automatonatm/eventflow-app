@@ -13,5 +13,8 @@ async function bootstrap() {
     }),
   );
   await app.listen(SERVICES_PORT.API_GATEWAY);
+  console.log(
+    `Event Flow Application is running on port: ${SERVICES_PORT.API_GATEWAY}`,
+  );
 }
 bootstrap();
