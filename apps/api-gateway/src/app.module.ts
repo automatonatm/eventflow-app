@@ -7,6 +7,7 @@ import { EventModule } from './event/event.module';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from 'apps/auth-service/src/jwt-strategy';
+import { TicketsModule } from './tickets/tickets.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { JwtStrategy } from 'apps/auth-service/src/jwt-strategy';
       }),
       inject: [ConfigService],
     }),
+    TicketsModule,
   ],
   controllers: [AppController],
   providers: [AppService, JwtStrategy],

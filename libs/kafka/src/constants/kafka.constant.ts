@@ -19,8 +19,8 @@ export const KAFKA_TOPICS = {
   // Ticket events
   TICKET_PURCHASED: 'ticket.purchased',
   TICKET_REFUNDED: 'ticket.refunded',
-  TICKET_CANCELED: 'ticket.canceled',
-  TICKET_CHECK_IN: 'ticket-check-in',
+  TICKET_CANCELLED: 'ticket.cancelled',
+  TICKET_CHECKED_IN: 'ticket-checked-in',
 
   // Payment Events
   PAYMENT_COMPLETED: 'payment.completed',

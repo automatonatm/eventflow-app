@@ -155,7 +155,7 @@ export class EventServiceService implements OnModuleInit {
   private async connectToKafka() {
     try {
       await this.kafkaClient.connect();
-      this.logger.log('Kafka Producer connected');
+      this.logger.log(`${EventServiceService.name} connected to Kafka`);
     } catch (error) {
       this.logger.error('Failed to connect to Kafka', error);
       throw error;
